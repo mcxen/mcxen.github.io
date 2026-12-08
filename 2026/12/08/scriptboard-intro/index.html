@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Head tag -->
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="keyword" content="">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111827">
+    <meta name="msapplication-navbutton-color" content="#111827">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="#600090">
+    <link rel="shortcut icon" href="https://cdn4.iconfinder.com/data/icons/ionicons/512/icon-person-128.png">
+    <link rel="alternate" type="application/atom+xml" title="MCXEN" href="/atom.xml">
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/animate.css/3.5.2/animate.min.css">
+    <link rel="stylesheet" href="//cdn.bootcss.com/font-awesome/4.6.3/css/font-awesome.css">
+    <title>
+        
+        盯盯板 ScriptBoard：一段脚本，把桌面、菜单栏和悬浮条一次性填满｜MCXEN
+        
+    </title>
+
+    <link rel="canonical" href="https://b.xpai.uk/2026/12/08/scriptboard-intro/">
+
+    <!-- Bootstrap Core CSS -->
+    
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+
+
+    <!-- Custom CSS -->
+    
+<link rel="stylesheet" href="/css/blog-style.css">
+
+
+    <!-- Pygments Github CSS -->
+    
+<link rel="stylesheet" href="/css/syntax.css">
+
+
+    <!-- Live Photo Viewer -->
+    <script src="https://fastly.jsdelivr.net/npm/live-photo@latest"></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<style>
+
+    header.intro-header {
+        background-image: url('')
+    }
+</style>
+<!-- hack iOS CSS :active style -->
+<body ontouchstart="" class="animated fadeIn">
+<!-- Navigation -->
+<nav class="navbar navbar-default navbar-custom navbar-fixed-top " id="nav-top" data-ispost = "true" data-istags="false
+" data-ishome = "false" >
+    <div class="container-fluid">
+        <!-- Brand and toggle get grouped for better mobile display -->
+        <div class="navbar-header page-scroll">
+            <button type="button" class="navbar-toggle">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand animated pulse" href="/">
+                <span class="brand-logo">
+                    MCXEN
+                </span>
+                's Blog
+            </a>
+        </div>
+
+        <!-- Collect the nav links, forms, and other content for toggling -->
+        <!-- Known Issue, found by Hux:
+            <nav>'s height woule be hold on by its content.
+            so, when navbar scale out, the <nav> will cover tags.
+            also mask any touch event of tags, unfortunately.
+        -->
+        <!-- /.navbar-collapse -->
+        <div id="huxblog_navbar">
+            <div class="navbar-collapse">
+                <ul class="nav navbar-nav navbar-right">
+                    <li>
+                        <a href="/">Home</a>
+                    </li>
+					
+                    
+                        
+							
+                        <li>
+                            <a href="/tags/">标签</a>
+                        </li>
+							
+						
+                    
+					
+					
+					<li>
+						<a href="/rss.xml" target="_blank" title="RSS 订阅">RSS</a>
+					</li>
+
+                </ul>
+            </div>
+        </div>
+    </div>
+    <!-- /.container -->
+</nav>
+<script>
+    // Drop Bootstarp low-performance Navbar
+    // Use customize navbar with high-quality material design animation
+    // in high-perf jank-free CSS3 implementation
+//    var $body   = document.body;
+    var $toggle = document.querySelector('.navbar-toggle');
+    var $navbar = document.querySelector('#huxblog_navbar');
+    var $collapse = document.querySelector('.navbar-collapse');
+
+    $toggle.addEventListener('click', handleMagic)
+    function handleMagic(e){
+        if ($navbar.className.indexOf('in') > 0) {
+        // CLOSE
+            $navbar.className = " ";
+            // wait until animation end.
+            setTimeout(function(){
+                // prevent frequently toggle
+                if($navbar.className.indexOf('in') < 0) {
+                    $collapse.style.height = "0px"
+                }
+            },400)
+        }else{
+        // OPEN
+            $collapse.style.height = "auto"
+            $navbar.className += " in";
+        }
+    }
+</script>
+
+<!-- Main Content -->
+
+<!--only post-->
+
+
+<img class="wechat-title-img"
+     src="https://img.meituan.net/content/6ea3d1f6897ffcff3bfcddbfd83ab71d315732.png">
+
+
+<style>
+    
+    header.intro-header {
+        background-image: url('https://img.meituan.net/content/6ea3d1f6897ffcff3bfcddbfd83ab71d315732.png')
+    }
+
+    
+</style>
+
+<header class="intro-header">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1 text-center">
+                <div class="post-heading">
+                    <h1>盯盯板 ScriptBoard：一段脚本，把桌面、菜单栏和悬浮条一次性填满</h1>
+                    
+                    <span class="meta">
+                         作者 mcx
+                        <span>
+                          日期 2026-12-08
+                         </span>
+                    </span>
+                    <div class="tags text-center">
+                        
+                        <a class="tag" href="/tags/#macOS"
+                           title="macOS">macOS</a>
+                        
+                        <a class="tag" href="/tags/#效率工具"
+                           title="效率工具">效率工具</a>
+                        
+                        <a class="tag" href="/tags/#Go"
+                           title="Go">Go</a>
+                        
+                        <a class="tag" href="/tags/#桌面应用"
+                           title="桌面应用">桌面应用</a>
+                        
+                        <a class="tag" href="/tags/#菜单栏"
+                           title="菜单栏">菜单栏</a>
+                        
+                        <a class="tag" href="/tags/#开源"
+                           title="开源">开源</a>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="post-title-haojen">
+        <span>
+            盯盯板 ScriptBoard：一段脚本，把桌面、菜单栏和悬浮条一次性填满
+        </span>
+    </div>
+</header>
+
+<!-- Post Content -->
+<article>
+    <div class="container">
+        <div class="row">
+            <!-- Post Container -->
+            <div class="col-lg-8 col-lg-offset-1 col-sm-9 post-container">
+                <style>
+/* 本页专属：浅色封面 + 深色标题，保证可读（<style> 只存在于本文档，故只影响本页） */
+.intro-header{position:relative;}
+.intro-header::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.82);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:0;}
+.intro-header>.container{position:relative;z-index:1;}
+.intro-header .post-heading{color:#1a1a1a !important;}
+.intro-header .post-heading h1,
+.intro-header .post-heading .subheading{color:#141414 !important;text-shadow:none !important;}
+.intro-header .post-heading .meta,
+.intro-header .post-heading .meta a{color:#333 !important;}
+.intro-header .post-heading .tags a{color:#2a2a2a !important;border-color:rgba(0,0,0,.22) !important;background:rgba(255,255,255,.5) !important;}
+</style>
+
+<p>做桌面小工具的这些年，我一直在同一个问题上打转：一块数据，到底该放在哪。放首页好看，但得切回窗口才看得到；放菜单栏常驻，又只能塞下一个数字；想再挂个桌面悬浮条盯盘，等于把同一套逻辑写三遍。</p>
+<p>盯盯板（ScriptBoard）就是为了终结这种重复。它的核心只有一句：<strong>你写一段 ES 模块脚本，或者声明一个 <code>.bar</code> XML 组件，它同时就是首页数据卡片、菜单栏浮动面板 &#x2F; 下拉菜单、以及桌面置顶悬浮条。</strong> 写一次，三种形态都活。整个应用是 Go + MyGo 原生界面配上自研的轻量脚本运行时 moejs，一个几十 MB 的单二进制，没有 Electron 那份负担。</p>
+<span id="more"></span>
+
+<p><img src="https://img.meituan.net/content/6ea3d1f6897ffcff3bfcddbfd83ab71d315732.png" alt="盯盯板首页：多视图切换、卡片网格与多时区时钟"></p>
+<p>上面这一屏就是这个”三种形态都要”的典型日常：体重记录（可手填）、农历日历、多时区时钟、距离 2027 年的倒计时、美元汇率、七日天气、AQI、门市金价、加密货币……全是同一套脚本渲染出来的卡片。深色模式是同一套设计语汇换皮，不是另做的界面：</p>
+<p><img src="https://img.meituan.net/content/5257be234c30a849c7238917b43724a9315300.png" alt="同一首页，深色 Paper &amp; Ink 换皮"></p>
+<h2 id="一段脚本，处处渲染"><a href="#一段脚本，处处渲染" class="headerlink" title="一段脚本，处处渲染"></a>一段脚本，处处渲染</h2><p>这是最值得展开的地方，也是它和一堆”菜单栏监控工具”的根本区别。</p>
+<p>普通 JS 脚本导出两个函数：<code>meta()</code> 声明元信息、<code>render(ctx)</code> 返回要显示的数据。你只要在 <code>meta()</code> 里写一行 <code>menubar: true</code>，再在 <code>render</code> 返回值里带上 <code>menubar: {title, tooltip, mono, click}</code> 和 <code>menu: [...]</code>，这个脚本就<strong>同时</strong>是首页卡片和菜单栏项，一点不用重写。</p>
+<p>下面这张图里，左边是”实时汇率”这个脚本的可视化设置——它既是首页卡片，底下”菜单栏”开关一开，右边立刻出现菜单栏预览（顶部那枚 <code>USD 7.0824</code> 胶囊）、下拉菜单项（复制汇率 &#x2F; 立即刷新）、以及”中卡 &#x2F; 大卡 &#x2F; 菜单面板 &#x2F; 双览”四种形态的实时预览：</p>
+<p><img src="https://img.meituan.net/content/e7b7a6cd3c518f3a9d259e0398f9b768135508.png" alt="同一个脚本：首页卡片与菜单栏面板共用一套逻辑，右侧四态预览"></p>
+<p>切到”源码”模式，就是那段 ES 模块本身——<code>meta()</code>、<code>render(ctx)</code>、<code>menubar</code>、<code>menu</code>、<code>chart</code>、<code>layout</code> 都在里面，右侧预览跟着实时变：</p>
+<p><img src="https://img.meituan.net/content/330c138d578b3e54468cab5e2254309d219974.png" alt="源码模式：ES 模块在左，右侧实时预览四种形态"></p>
+<p>菜单栏点击行为支持三种：<strong>浮动面板（panel）</strong>、<strong>原生下拉菜单（menu）</strong>、<strong>直接打开详情（open）</strong>。<code>mono: true</code> 会开等宽数字，防止数值跳动时菜单栏图标左右抖。</p>
+<p>而 <code>.bar</code> XML 组件是另一条路，适合做更重、更接近”一个完整小应用”的菜单栏部件——它在一个隔离的 moejs 运行里跑，自带 <code>fetch</code>、定时器、按组件独立的 <code>CookieJar</code>、持久化 KV 存储，以及内置的 <code>h</code>&#x2F;<code>$ui</code> 设计助手，渲染出原生感的光&#x2F;暗&#x2F;毛玻璃。像下面这个”世界时钟”就是 <code>.bar</code>：菜单栏一枚胶囊，点开是整块多时区列表：</p>
+<p><img src="https://img.meituan.net/content/ac108481a7378cecabcc632a05323add39348.png" alt=".bar 世界时钟：菜单栏胶囊 + 展开的多时区浮动面板"></p>
+<h2 id="组件之间可以”原地互换”"><a href="#组件之间可以”原地互换”" class="headerlink" title="组件之间可以”原地互换”"></a>组件之间可以”原地互换”</h2><p>你要的”MetrixBar 组件和 Scripting 组件转换”——这在这套体系里是双向的、无损的：</p>
+<ul>
+<li><strong>JS 脚本 → 菜单栏</strong>：<code>meta.menubar: true</code> 一行，卡片变菜单栏项，随时开随时关。</li>
+<li><strong><code>.bar</code> 组件 → 卡片 &#x2F; 详情</strong>：<code>.bar</code> 组件同样能在首页和全屏页以卡片形态出现。</li>
+<li><strong>运行时形态互换</strong>：详情页顶部”可视化 &#x2F; 数据表 &#x2F; 原始数据”三视图切换，任意组件能一键转成可排序、可筛选、可导出 CSV 的表格视图，或看带主&#x2F;备数据源诊断的原始 JSON。兼容组件还能实时互换——进度条 ↔ 完成度环 ↔ 横向柱状、环形占比 ↔ 状态面板、时钟指针 ↔ 数字，卡片右键菜单也能一键切换，选择自动持久化。</li>
+</ul>
+<p>可视化编辑器里内置 10 套即用模板 + 一个 Bento 看板模板，任意已有组件都能<strong>原地无损替换</strong>成另一种形态（保留它的数据和配置，只换皮）：</p>
+<p><img src="https://img.meituan.net/content/60e12aa0445f4119379e868d22a42dc0131856.png" alt="可视化编辑器：10 套模板 + Bento 看板，任意组件原地无损替换"></p>
+<h2 id="18-图表与交互组件，凹得出效果"><a href="#18-图表与交互组件，凹得出效果" class="headerlink" title="18+ 图表与交互组件，凹得出效果"></a>18+ 图表与交互组件，凹得出效果</h2><p>图表和组件是这套东西的门面。18+ 种图表与交互组件里，光进度条就给了五种风格：实心、渐变、<strong>霓虹发光灯管（neon）</strong>、<strong>LED 点阵发光矩阵（matrix）</strong>、分段格。</p>
+<p>霓虹进度条用来堆 OKR &#x2F; 专注 &#x2F; 阅读这种多指标完成度，一眼看清比例：</p>
+<p><img src="https://img.meituan.net/content/db3b60e31b0671fb3ae15aa4237d8fbf54848.png" alt="霓虹进度条：多指标完成度，渐变灯管风格"></p>
+<p>MATRIX 点阵进度条更狠——把多段数值拼成一条 LED 矩阵，段与段合并、呼吸流光，适合看 token 分配、额度剩余这类”分块占比”的数据：</p>
+<p><img src="https://img.meituan.net/content/5ac9a2a4b6e50128a9ea0a458dca1a13137137.png" alt="MATRIX 点阵进度条：多段合并 + 呼吸流光，展示 token 分配"></p>
+<p>全屏查看单张卡片时，是三视图（可视化 &#x2F; 数据表 &#x2F; 原始数据）加实时图表交互，鼠标移上去，大数字就变成十字线所在那一点的值，K 线的开高低收、折线的各条值都跟着走：</p>
+<p><img src="https://img.meituan.net/content/86bede965ea03c1bfb6a8ee71c91761a79754.png" alt="全屏卡片：可视化 &#x2F; 数据表 &#x2F; 原始数据三视图"></p>
+<p>数字本身也会”跳动”——变化时 0.35 秒缓动到新值，单位和小数位保持不变，不是生硬地刷一下。</p>
+<h2 id="多协议数据源：能取数，还扛得住对面抽风"><a href="#多协议数据源：能取数，还扛得住对面抽风" class="headerlink" title="多协议数据源：能取数，还扛得住对面抽风"></a>多协议数据源：能取数，还扛得住对面抽风</h2><p>数据从哪来，它有专门一层。在”设置 → 数据源”里加一个源，应用按 1 分钟 &#x2F; 5 分钟 &#x2F; 1 小时去请求，把响应里的数字存下来，再按小时或按天画曲线。</p>
+<p>协议支持得比想象中全：<code>https://</code> &#x2F; <code>http://</code>（可以直接粘 <code>curl</code> 命令，支持 <code>-H</code>、<code>-b</code> cookie、<code>-d</code>、<code>-u</code> 等）、<code>tcp://主机:端口</code>、<code>file:///绝对路径</code>，以及 <code>exec:程序 参数</code>（默认关闭，要手动允许）。取数支持 JSON 路径（<code>data.items.#.v</code> 一次取数组里每一个数）或正则。</p>
+<p>但真正让我放心用的是它的”高可用”部分，因为数据源永远在别人的服务器上：</p>
+<ul>
+<li><strong>重试</strong>：超时 &#x2F; 连接重置 &#x2F; 5xx &#x2F; 429 &#x2F; 408 自动重试（默认再试 2 次，退避翻倍、带随机抖动避免一起撞）；4xx 这种重试也没用的不重试。</li>
+<li><strong>备用请求（Fallbacks）</strong>：主请求失败或取不到数字，自动依次试备用地址，卡片上会标”由第几个备用提供”。</li>
+<li><strong>熔断</strong>：连续失败 3 次就降频，间隔翻倍最长到 1 小时；一次成功立刻恢复。</li>
+<li><strong>保留最后一次成功数据</strong>：失败不清样本，脚本看到 <code>stale: true</code>，不会出现空白。</li>
+<li><strong>健康状态</strong>：每张源卡片直接显示”正常 &#x2F; 重试中 &#x2F; 已暂停 &#x2F; 连续失败次数 &#x2F; 下次尝试时间 &#x2F; 协议 &#x2F; 备用个数 &#x2F; 上次错误”。</li>
+</ul>
+<p>下图就是这套诊断的样子：上面”Live gold”正常、由备用请求 1 提供；下面”Dead API”连续失败 3 次、已暂停并给出下次重试时间：</p>
+<p><img src="https://img.meituan.net/content/e22bffd6c7ca25ac8b1897dcc67837cb81830.png" alt="数据源健康面板：正常&#x2F;重试中&#x2F;已暂停、备用请求与上次错误一目了然"></p>
+<p>关键的一条安全边界：<strong>脚本拿不到 cookie，也碰不到网络</strong>，所有请求都由宿主发出；<code>exec:</code> 只对你自己添加的源生效，脚本和社区下载的内容不能创建数据源。</p>
+<h2 id="两种外观，还有三种复古图表"><a href="#两种外观，还有三种复古图表" class="headerlink" title="两种外观，还有三种复古图表"></a>两种外观，还有三种复古图表</h2><p>默认（Paper &amp; Ink）是克制的纸墨现代设计——暖纸 &#x2F; 炭黑两套、普鲁士蓝点缀、等宽表格数字。但”设置 → 外观”里还藏着一整套 <strong>Mac OS 9</strong> 皮肤：经典 Platinum 控件、横纹窗口标题栏、单行整合工具栏、方形复选框、点阵桌面和 12px 像素字体。切过去整屏立刻变身：</p>
+<p><img src="https://img.meituan.net/content/5bfb327ba521419837f720e00d9d6a1d236471.png" alt="Mac OS 9 皮肤：Platinum 控件、点阵桌面与像素字体"></p>
+<p>图表样式里另有三种复古样式（条纹柱、像素点、网格折线），任何皮肤下都能用。</p>
+<h2 id="自带-MCP-服务器，让-AI-直接给你造组件"><a href="#自带-MCP-服务器，让-AI-直接给你造组件" class="headerlink" title="自带 MCP 服务器，让 AI 直接给你造组件"></a>自带 MCP 服务器，让 AI 直接给你造组件</h2><p>这是我觉得最能拉开差距的一块：应用里内置了一个 MCP 服务器（设置 → MCP 服务器，默认关闭，开时生成密钥）。打开后，Claude Code、Cursor、Claude Desktop 这些客户端可以连上来，<strong>直接帮你开发、校验、预览插件和 <code>.bar</code> 组件</strong>。</p>
+<p><img src="https://img.meituan.net/content/8afd05518fff0a9513a2cd8aba154e16125031.png" alt="MCP 服务器设置：端口、局域网开关、只读、密钥与连接助手"></p>
+<p>配套的工具很完整：<code>plugin_guide</code> &#x2F; <code>bar_guide</code> 返回开发规范，<code>script_check</code> &#x2F; <code>bar_check</code> 只校验不保存，<code>bar_preview</code> 还能输出浅色 &#x2F; 深色渲染预览图给视觉自检，<code>plugin_save</code> &#x2F; <code>bar_save</code> 校验通过才落地。想省事还能 <code>--mcp-stdio</code> 跑，不开窗口、不要密钥，直接读写数据目录。只读模式一开，所有写操作被拒，读类工具照常。</p>
+<h2 id="社区市场：开放-GitHub-仓库，免登录直发"><a href="#社区市场：开放-GitHub-仓库，免登录直发" class="headerlink" title="社区市场：开放 GitHub 仓库，免登录直发"></a>社区市场：开放 GitHub 仓库，免登录直发</h2><p>组件不只是自己写。社区市场建在一个开放 GitHub 仓库（<code>mcxen/ScriptBoard-Market</code>）上——每个组件的 manifest、源码、目录都透明摆着，没有数据库、不用注册登录。应用内浏览、搜索、按 <code>.js</code> 卡片 &#x2F; <code>.bar</code> 状态栏筛选、预览源码与权限、一键安装；自己写好的组件也能”发布组件”一键原子提交上架。</p>
+<p><img src="https://img.meituan.net/content/07a52a0b15e87b13597da457cc8c1093208022.png" alt="社区市场：.js &#x2F; .bar 分类、安装与详情，数据来自开放 GitHub 仓库"></p>
+<p>网关跑在 Cloudflare Pages Functions 上，内置 <code>PUBLISH_MODE=direct|pr</code> 开关，需要审核时随时能切成自动提 PR。</p>
+<h2 id="组件管理：一处管所有"><a href="#组件管理：一处管所有" class="headerlink" title="组件管理：一处管所有"></a>组件管理：一处管所有</h2><p>所有脚本、数据表、<code>.bar</code> 组件在”组件管理”（<code>/edit</code>）里按分区（金融行情 &#x2F; 生活与天气 &#x2F; 网络与监控 &#x2F; 数据表）排开，支持搜索、筛选和右键快捷操作。每张卡片标着它当前是”首页”还是”菜单栏”，点进去是详情设置：</p>
+<p><img src="https://img.meituan.net/content/0b12456ee79103013a4627aaeb7a3fdf172376.png" alt="组件管理：分类目录、搜索与 .js&#x2F;.bar 筛选，首页与菜单栏标记"></p>
+<p>详情页把”卡片显示””显示器、侧栏与快捷键””高级设置（平台 &#x2F; 菜单栏 &#x2F; Cookie &#x2F; 模板）”都折叠收纳，只露必要项；左侧可视化 &#x2F; 源码双模，右侧中卡 &#x2F; 大卡 &#x2F; 菜单面板 &#x2F; 双览实时预览：</p>
+<p><img src="https://img.meituan.net/content/ef9f3992864f8f5ecdea28a2674552ad171523.png" alt="组件详情页：可视化与源码双模，右侧四态实时预览"></p>
+<h2 id="多视图与网络排查"><a href="#多视图与网络排查" class="headerlink" title="多视图与网络排查"></a>多视图与网络排查</h2><p>首页顶部支持自定义多视图切换。比如”网络排查”这个视图，就是一个 Ping Monitor <code>.bar</code> 卡片 + 一张 IPv4 &#x2F; 连通性 &#x2F; 分流出口的 Bento 看板拼在一起，同一个页面里既能手动 ping，又能一眼看六条链路延迟：</p>
+<p><img src="https://img.meituan.net/content/879ff1ff2bd180127690e1dba9d43ac7106899.png" alt="网络排查视图：Ping Monitor .bar 卡片 + IPv4 与连通性 Bento 看板"></p>
+<h2 id="平台、安装与开源"><a href="#平台、安装与开源" class="headerlink" title="平台、安装与开源"></a>平台、安装与开源</h2><p>同一份代码构建到 macOS（Apple 芯片 + Intel）、Windows（amd64 &#x2F; arm64）、Linux（deb &#x2F; tar.gz）和 Android（APK）。移动端上依赖 <code>files</code> &#x2F; <code>exec</code> 的脚本会自动隐藏并说明原因，只保留能跑的。</p>
+<ul>
+<li>macOS 版是临时签名、没公证：拖进”应用程序”后第一次右键 › 打开。</li>
+<li>Windows 安装包没代码签名，SmartScreen 会提示”更多信息 › 仍要运行”。</li>
+<li>自带签名更新（Ed25519）：启动后自动检查、可安装 &#x2F; 稍后 &#x2F; 跳过；镜像走 <code>tvv.tw</code>，签名不对的包不会装。</li>
+</ul>
+<p>GitHub 下载慢的话，每个版本的发布说明末尾都有 tvv.tw 镜像链接。</p>
+<ul>
+<li>项目主页：<code>scriptboard.pages.dev</code>（支持中英切换与交互体验）</li>
+<li>源码与下载：<code>github.com/mcxen/ScriptBoard</code></li>
+<li>社区市场：<code>github.com/mcxen/ScriptBoard-Market</code></li>
+</ul>
+<p>底层是 Go + MyGo（原生界面）加自研 moejs 运行时，界面组件与设计令牌、图表与图标都是自建，最近一版把整个桌面 &#x2F; 移动 &#x2F; 菜单栏 &#x2F; 社区 &#x2F; 设置视图都迁到了 MyGo 1.0 的 retained reactive 原语，稳态帧开销压到微秒级。没有 Electron 的体重，却保留了网页级的表现力——这大概就是”一段脚本喂三个地方”能成立的前提。</p>
+<p>如果你也在为”一块数据到底放哪”反复造轮子，值得试试这个。</p>
+
+                <hr>
+                
+
+                <ul class="pager">
+                    
+                    
+                    <li class="next">
+                        <a href="/2026/11/23/simplebench-minimum-cognitive-load-leaderboard/" data-toggle="tooltip" data-placement="top"
+                           title="SimpleBench：心智负担最小，模型仍然做错的排行榜">Next Post &rarr;</a>
+                    </li>
+                    
+                </ul>
+
+                
+
+                
+
+
+                <!--加入新的评论系统-->
+                
+
+                
+
+            </div>
+
+            <div class="hidden-xs col-sm-3 toc-col">
+                <div class="toc-wrap">
+                    <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E6%AE%B5%E8%84%9A%E6%9C%AC%EF%BC%8C%E5%A4%84%E5%A4%84%E6%B8%B2%E6%9F%93"><span class="toc-text">一段脚本，处处渲染</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%84%E4%BB%B6%E4%B9%8B%E9%97%B4%E5%8F%AF%E4%BB%A5%E2%80%9D%E5%8E%9F%E5%9C%B0%E4%BA%92%E6%8D%A2%E2%80%9D"><span class="toc-text">组件之间可以”原地互换”</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#18-%E5%9B%BE%E8%A1%A8%E4%B8%8E%E4%BA%A4%E4%BA%92%E7%BB%84%E4%BB%B6%EF%BC%8C%E5%87%B9%E5%BE%97%E5%87%BA%E6%95%88%E6%9E%9C"><span class="toc-text">18+ 图表与交互组件，凹得出效果</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A4%9A%E5%8D%8F%E8%AE%AE%E6%95%B0%E6%8D%AE%E6%BA%90%EF%BC%9A%E8%83%BD%E5%8F%96%E6%95%B0%EF%BC%8C%E8%BF%98%E6%89%9B%E5%BE%97%E4%BD%8F%E5%AF%B9%E9%9D%A2%E6%8A%BD%E9%A3%8E"><span class="toc-text">多协议数据源：能取数，还扛得住对面抽风</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%A4%E7%A7%8D%E5%A4%96%E8%A7%82%EF%BC%8C%E8%BF%98%E6%9C%89%E4%B8%89%E7%A7%8D%E5%A4%8D%E5%8F%A4%E5%9B%BE%E8%A1%A8"><span class="toc-text">两种外观，还有三种复古图表</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%87%AA%E5%B8%A6-MCP-%E6%9C%8D%E5%8A%A1%E5%99%A8%EF%BC%8C%E8%AE%A9-AI-%E7%9B%B4%E6%8E%A5%E7%BB%99%E4%BD%A0%E9%80%A0%E7%BB%84%E4%BB%B6"><span class="toc-text">自带 MCP 服务器，让 AI 直接给你造组件</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A4%BE%E5%8C%BA%E5%B8%82%E5%9C%BA%EF%BC%9A%E5%BC%80%E6%94%BE-GitHub-%E4%BB%93%E5%BA%93%EF%BC%8C%E5%85%8D%E7%99%BB%E5%BD%95%E7%9B%B4%E5%8F%91"><span class="toc-text">社区市场：开放 GitHub 仓库，免登录直发</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%84%E4%BB%B6%E7%AE%A1%E7%90%86%EF%BC%9A%E4%B8%80%E5%A4%84%E7%AE%A1%E6%89%80%E6%9C%89"><span class="toc-text">组件管理：一处管所有</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A4%9A%E8%A7%86%E5%9B%BE%E4%B8%8E%E7%BD%91%E7%BB%9C%E6%8E%92%E6%9F%A5"><span class="toc-text">多视图与网络排查</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B9%B3%E5%8F%B0%E3%80%81%E5%AE%89%E8%A3%85%E4%B8%8E%E5%BC%80%E6%BA%90"><span class="toc-text">平台、安装与开源</span></a></li></ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Sidebar Container -->
+
+            <div class="
+                col-lg-8 col-lg-offset-2
+                col-md-10 col-md-offset-1
+                sidebar-container">
+
+                <!-- Featured Tags -->
+                
+
+                <!-- Friends Blog -->
+                
+            </div>
+        </div>
+
+    </div>
+</article>
+
+
+
+
+
+
+
+<!-- Footer -->
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1 text-center">
+                <br>
+                <ul class="list-inline text-center">
+                
+                
+                
+
+                
+
+                
+
+                
+
+                
+
+                </ul>
+                <p class="copyright text-muted">
+                    Copyright &copy; MCXEN 2026
+                    <br>
+                    <span id="busuanzi_container_site_pv" style="font-size: 12px;">PV: <span id="busuanzi_value_site_pv"></span> Times</span>
+                    <br>
+                    Theme by <a target="_blank" rel="noopener" href="https://haojen.github.io/">Haojen Ma</a>
+                </p>
+
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- jQuery -->
+
+<script src="/js/jquery.min.js"></script>
+
+
+<!-- Bootstrap Core JavaScript -->
+
+<script src="/js/bootstrap.min.js"></script>
+
+
+<!-- Custom Theme JavaScript -->
+
+<script src="/js/blog.js"></script>
+
+
+<!-- async load function -->
+<script>
+    function async(u, c) {
+      var d = document, t = 'script',
+          o = d.createElement(t),
+          s = d.getElementsByTagName(t)[0];
+      o.src = u;
+      if (c) { o.addEventListener('load', function (e) { c(null, e); }, false); }
+      s.parentNode.insertBefore(o, s);
+    }
+</script>
+
+<!-- jquery.tagcloud.js -->
+<script>
+    // only load tagcloud.js in tag.html
+    if($('#tag_cloud').length !== 0){
+        async("https://b.xpai.uk/js/jquery.tagcloud.js",function(){
+            $.fn.tagcloud.defaults = {
+                //size: {start: 1, end: 1, unit: 'em'},
+                color: {start: '#bbbbee', end: '#0085a1'},
+            };
+            $('#tag_cloud a').tagcloud();
+        })
+    }
+</script>
+
+<!--fastClick.js -->
+<script>
+    async("//cdn.bootcss.com/fastclick/1.0.6/fastclick.min.js", function(){
+        var $nav = document.querySelector("nav");
+        if($nav) FastClick.attach($nav);
+    })
+</script>
+
+
+
+<!-- Google Analytics -->
+
+
+
+<!-- Baidu Tongji -->
+
+
+<!-- swiftype -->
+<script type="text/javascript">
+  (function(w,d,t,u,n,s,e){w['SwiftypeObject']=n;w[n]=w[n]||function(){
+  (w[n].q=w[n].q||[]).push(arguments);};s=d.createElement(t);
+  e=d.getElementsByTagName(t)[0];s.async=1;s.src=u;e.parentNode.insertBefore(s,e);
+  })(window,document,'script','//s.swiftypecdn.com/install/v2/st.js','_st');
+
+  _st('install','','2.0.0');
+</script>
+
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+<!--wechat title img-->
+
+</body>
+
+</html>
